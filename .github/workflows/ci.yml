@@ -1,0 +1,31 @@
+name: CI #工作流名称，显示在GitHub Actions页面
+on: #触发条件：向 main 分支 push，或针对 main 提 pull request 时触发
+  push:
+    branches: [ main ] # 指定触发条件只要在列表里就触发
+  pull_request:
+    branches: [ main ]
+
+jobs: # 定义任务
+  ci-check: # 定义一个叫ci-check的作业，在最新 Ubuntu 机器上按顺序执行这些步骤
+    runs-on: ubuntu-latest # 运行环境跑在 GitHub 提供的最新 Ubuntu 虚拟机上
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4 # uses表示用现成Action
+
+      - name: Setup Node
+        uses: actions/setup-node@v4 #GitHub官方提供的现成CI动作插件,uses调用它,@v4指定版本,减少自己手写脚本
+        with: # with表示配置参数用来给uses: 指定的Action传输入参数
+          node-version: 20 # 指定Node版本
+          cache: npm # 缓存依赖包
+
+      - name: Install
+        run: npm ci # 执行shell命令
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build
