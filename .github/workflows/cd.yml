@@ -28,10 +28,8 @@ jobs:
           npm ci
           npm run build
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
+      - name: Deploy to Nginx
+        run: |
+            rm -rf /var/www/cicd-demo/*
+            cp -r dist/* /var/www/cicd-demo/
 
-      - name: Deploy
-        uses: actions/deploy-pages@v4
